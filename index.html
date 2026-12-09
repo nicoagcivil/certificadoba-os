@@ -92,6 +92,42 @@
       font-size: 12px;
     }
 
+    /* Selector de revisión y nota de revisión */
+    .rev-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #f8fafc;
+      border: 1px solid #94a3b8;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 12px;
+      color: var(--header-blue);
+    }
+
+    .rev-box select {
+      padding: 4px 8px;
+      border: 1px solid #64748b;
+      border-radius: 4px;
+      font-weight: 700;
+      background: #ffffff;
+      color: var(--text);
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .rev-note-input {
+      width: 100%;
+      border: 1px solid #94a3b8;
+      border-radius: 4px;
+      background: var(--input-bg);
+      padding: 3px 6px;
+      font-size: 11.5px;
+      font-family: inherit;
+      color: var(--text);
+    }
+
     .btn {
       background-color: var(--header-blue);
       color: #ffffff;
@@ -236,7 +272,8 @@
       width: 14%;
     }
 
-    .meta-val input {
+    .meta-val input,
+    .meta-val select {
       width: 100%;
       border: 1px solid #94a3b8;
       border-radius: 4px;
@@ -470,6 +507,15 @@
   <div class="toolbar">
     <div class="toolbar-left">
       <span><strong>Certificación Minera Exar</strong> — Corte 21 al 20:</span>
+      <div class="rev-box">
+        <label for="revTop">Revisión:</label>
+        <select id="revTop" onchange="syncRevision('top')">
+          <option value="Rev. 0">Rev. 0</option>
+          <option value="Rev. 1">Rev. 1</option>
+          <option value="Rev. 2">Rev. 2</option>
+          <option value="Rev. 3">Rev. 3</option>
+        </select>
+      </div>
       <div class="upd-box">
         <label for="updPct">% Actualización Precios:</label>
         <input type="number" id="updPct" value="0" step="0.01" oninput="recalc()" />
@@ -490,7 +536,7 @@
 
   <!-- Documento de certificación -->
   <div class="sheet">
-    <div class="doc-title">CERTIFICADO DE OBRA / SERVICIO — PROYECTO MINERA EXAR</div>
+    <div class="doc-title" id="docTitle">CERTIFICADO DE OBRA / SERVICIO — PROYECTO MINERA EXAR (Rev. 0)</div>
 
     <div class="table-wrap">
       <table class="meta-table">
@@ -513,6 +559,21 @@
           <td class="meta-val"><input type="date" id="fechaDesde" value="2026-11-21" /></td>
           <td class="meta-lbl">Período Hasta:</td>
           <td class="meta-val"><input type="date" id="fechaHasta" value="2026-12-20" /></td>
+        </tr>
+        <tr>
+          <td class="meta-lbl">Revisión:</td>
+          <td class="meta-val">
+            <select id="revMeta" onchange="syncRevision('meta')">
+              <option value="Rev. 0">Rev. 0</option>
+              <option value="Rev. 1">Rev. 1</option>
+              <option value="Rev. 2">Rev. 2</option>
+              <option value="Rev. 3">Rev. 3</option>
+            </select>
+          </td>
+          <td class="meta-lbl">Motivo / Nota Rev.:</td>
+          <td colspan="5">
+            <input type="text" id="revNota" class="rev-note-input" placeholder="Ej.: Emisión original / Reajuste trimestral FADEEAC / Corrección de cantidades" value="Emisión inicial del certificado (corte 21 al 20)" />
+          </td>
         </tr>
       </table>
     </div>
@@ -595,27 +656,6 @@
           <td class="num acum-amt">$ 0,00</td>
           <td class="ctr no-print"></td>
         </tr>
-
-          <!-- Partida base 1.02: Limpieza y Desagote de Baño Químico -->
-          <tr class="partida-row">
-            <td class="ctr"><strong>1.02</strong></td>
-            <td><input type="text" class="desc-input" value="Limpieza y Desagote de Baño Químico" /></td>
-            <td class="ctr"><input type="text" class="um-input" value="serv" /></td>
-            <td class="num"><input type="number" class="cell-input oc-qty" value="48" min="0" step="0.01" oninput="recalc()" /></td>
-            <td class="num"><input type="number" class="cell-input cell-input-wide unit-price" value="35000" min="0" step="0.01" oninput="recalc()" /></td>
-            <td class="num oc-tot">$ 0,00</td>
-            <td class="num inc-pct">0,00%</td>
-            <td class="num"><input type="number" class="cell-input ant-qty" value="0" min="0" step="0.01" oninput="recalc()" /></td>
-            <td class="num ant-pct">0,00%</td>
-            <td class="num ant-amt">$ 0,00</td>
-            <td class="num"><input type="number" class="cell-input act-qty" value="4" min="0" step="0.01" oninput="recalc()" /></td>
-            <td class="num act-pct">0,00%</td>
-            <td class="num act-amt">$ 0,00</td>
-            <td class="num acum-qty">0,00</td>
-            <td class="num acum-pct">0,00%</td>
-            <td class="num acum-amt">$ 0,00</td>
-            <td class="ctr no-print"></td>
-          </tr>
         </tbody>
         <tfoot>
           <tr class="total-row">
@@ -706,6 +746,27 @@ Contacto: pamelamamani92@gmail.com</textarea>
       if (!el) return;
       el.textContent = msg;
       el.className = "status-banner show " + (isError ? "err" : "ok");
+    }
+
+    // Sincroniza el selector de Revisión entre la barra superior, la cabecera y el título del documento
+    function syncRevision(source = "top") {
+      try {
+        const revTop = document.getElementById("revTop");
+        const revMeta = document.getElementById("revMeta");
+        const docTitle = document.getElementById("docTitle");
+
+        const selectedRev = source === "meta"
+          ? (revMeta ? revMeta.value : "Rev. 0")
+          : (revTop ? revTop.value : "Rev. 0");
+
+        if (revTop) revTop.value = selectedRev;
+        if (revMeta) revMeta.value = selectedRev;
+        if (docTitle) {
+          docTitle.textContent = `CERTIFICADO DE OBRA / SERVICIO — PROYECTO MINERA EXAR (${selectedRev})`;
+        }
+      } catch (err) {
+        console.error("Error al sincronizar la revisión:", err);
+      }
     }
 
     // Recalcula todas las partidas, incidencias, avances %, acumulados y totales en vivo
@@ -933,51 +994,15 @@ Contacto: pamelamamani92@gmail.com</textarea>
         if (res.fechaHasta) {
           document.getElementById("fechaHasta").value = String(res.fechaHasta);
         }
-
-        recalc();
-        if (notifyUser) {
-          showBanner("Datos de Anterior sincronizados desde Google Sheets.");
+        if (res.revision) {
+          const validRevs = ["Rev. 0", "Rev. 1", "Rev. 2", "Rev. 3"];
+          if (validRevs.includes(String(res.revision))) {
+            document.getElementById("revTop").value = String(res.revision);
+            syncRevision("top");
+          }
         }
-      } catch (err) {
-        console.warn("Sincronización de Anterior desde Sheet:", err);
-        recalc();
-        if (notifyUser) {
-          showBanner("No se pudo leer Anterior desde el Sheet (" + err.message + "). Verificá la publicación del Web App.", true);
-        }
-      } finally {
-        if (btnFetch) btnFetch.disabled = false;
-      }
-    }
-
-    // Traslada el acumulado actual a Anterior, limpia Periodo Actual, incrementa el N° y avanza al corte 21-20
-    function pasarAcumuladoAAnterior() {
-      try {
-        const rows = document.querySelectorAll("#certBody tr.partida-row");
-        rows.forEach((tr) => {
-          const ant = parseFloat(tr.querySelector(".ant-qty").value) || 0;
-          const act = parseFloat(tr.querySelector(".act-qty").value) || 0;
-          tr.querySelector(".ant-qty").value = (ant + act).toFixed(2);
-          tr.querySelector(".act-qty").value = "0.00";
-        });
-
-        const certInput = document.getElementById("certNro");
-        const currentCert = certInput.value.trim();
-        const match = currentCert.match(/(\d+)$/);
-        if (match) {
-          const nextNum = parseInt(match[1], 10) + 1;
-          const prefix = currentCert.slice(0, -match[1].length);
-          certInput.value = prefix + String(nextNum).padStart(match[1].length, "0");
-        }
-
-        const dInput = document.getElementById("fechaDesde");
-        const hInput = document.getElementById("fechaHasta");
-        if (dInput.value && hInput.value) {
-          const dParts = dInput.value.split("-").map(Number);
-          const hParts = hInput.value.split("-").map(Number);
-          const nextD = new Date(dParts[0], dParts[1], 21);
-          const nextH = new Date(hParts[0], hParts[1], 20);
-          dInput.value = nextD.toISOString().slice(0, 10);
-          hInput.value = nextH.toISOString().slice(0, 10);
+        if (res.revNota) {
+          document.getElementById("revNota").value = String(res.revNota);
         }
 
         recalc();
@@ -1004,6 +1029,8 @@ Contacto: pamelamamani92@gmail.com</textarea>
         certNro: document.getElementById("certNro").value,
         fechaDesde: document.getElementById("fechaDesde").value,
         fechaHasta: document.getElementById("fechaHasta").value,
+        revision: document.getElementById("revMeta").value,
+        revNota: document.getElementById("revNota").value,
         updPct: parseFloat(document.getElementById("updPct").value) || 0,
         observaciones: document.getElementById("obs").value,
         guardarHistorico: Boolean(guardarHistorico),
@@ -1043,9 +1070,11 @@ Contacto: pamelamamani92@gmail.com</textarea>
 
     // Cálculo inicial y sincronización automática de Anterior desde Google Sheets
     window.addEventListener("DOMContentLoaded", () => {
+      syncRevision("top");
       recalc();
       cargarAnteriorDesdeSheet(false);
     });
+    syncRevision("top");
     recalc();
   </script>
 </body>
