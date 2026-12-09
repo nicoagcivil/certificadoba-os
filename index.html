@@ -6,22 +6,18 @@
   <title>Certificado de Obra / Servicio — MINERA EXAR</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    /* Variables y estilos en paleta neutra gris y azul para MINERA EXAR */
+    /* Paleta neutra azul y gris para MINERA EXAR */
     :root {
-      --header-blue: #1e3a5f;
-      --header-blue-dark: #152943;
-      --sub-blue: #dbeafe;
-      --slate-accent: #e2e8f0;
-      --bg: #f1f5f9;
-      --card: #ffffff;
-      --border: #334155;
-      --text: #0f172a;
-      --muted: #475569;
-      --input-bg: #f8fafc;
-      --total-bg: #e2e8f0;
-      --ok-bg: #eff6ff;
-      --ok-border: #1e3a5f;
-      --ok-text: #1e3a5f;
+      --azul-oscuro: #1e3a5f;
+      --azul-hover: #152943;
+      --azul-claro: #dbeafe;
+      --gris-borde: #64748b;
+      --gris-oscuro: #0f172a;
+      --gris-texto: #475569;
+      --gris-fondo: #f1f5f9;
+      --gris-cabecera: #e2e8f0;
+      --gris-input: #f8fafc;
+      --blanco: #ffffff;
     }
 
     * {
@@ -30,23 +26,23 @@
 
     body {
       font-family: "Inter", Arial, Helvetica, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
+      background-color: var(--gris-fondo);
+      color: var(--gris-oscuro);
       margin: 0;
       padding: 16px;
       font-size: 12px;
     }
 
-    /* Barra superior de controles */
+    /* Barra superior de herramientas */
     .toolbar {
-      max-width: 1380px;
+      max-width: 1340px;
       margin: 0 auto 12px auto;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
       flex-wrap: wrap;
-      background: var(--card);
+      background: var(--blanco);
       padding: 10px 16px;
       border-radius: 8px;
       border: 1px solid #cbd5e1;
@@ -71,13 +67,13 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      background: var(--sub-blue);
+      background: var(--azul-claro);
       border: 1px solid #93c5fd;
       padding: 6px 10px;
       border-radius: 6px;
       font-weight: 700;
       font-size: 12px;
-      color: var(--header-blue);
+      color: var(--azul-oscuro);
     }
 
     .upd-box input {
@@ -87,50 +83,14 @@
       border-radius: 4px;
       font-weight: 700;
       text-align: right;
-      background: #ffffff;
-      color: var(--text);
+      background: var(--blanco);
+      color: var(--gris-oscuro);
       font-size: 12px;
-    }
-
-    /* Selector de revisión y nota de revisión */
-    .rev-box {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      background: #f8fafc;
-      border: 1px solid #94a3b8;
-      padding: 5px 10px;
-      border-radius: 6px;
-      font-weight: 700;
-      font-size: 12px;
-      color: var(--header-blue);
-    }
-
-    .rev-box select {
-      padding: 4px 8px;
-      border: 1px solid #64748b;
-      border-radius: 4px;
-      font-weight: 700;
-      background: #ffffff;
-      color: var(--text);
-      font-size: 12px;
-      cursor: pointer;
-    }
-
-    .rev-note-input {
-      width: 100%;
-      border: 1px solid #94a3b8;
-      border-radius: 4px;
-      background: var(--input-bg);
-      padding: 3px 6px;
-      font-size: 11.5px;
-      font-family: inherit;
-      color: var(--text);
     }
 
     .btn {
-      background-color: var(--header-blue);
-      color: #ffffff;
+      background-color: var(--azul-oscuro);
+      color: var(--blanco);
       border: none;
       padding: 9px 13px;
       border-radius: 6px;
@@ -141,7 +101,7 @@
     }
 
     .btn:hover:not(:disabled) {
-      background-color: var(--header-blue-dark);
+      background-color: var(--azul-hover);
     }
 
     .btn:active:not(:disabled) {
@@ -154,9 +114,9 @@
     }
 
     .btn-sec {
-      background-color: #ffffff;
-      color: var(--header-blue);
-      border: 1px solid var(--header-blue);
+      background-color: var(--blanco);
+      color: var(--azul-oscuro);
+      border: 1px solid var(--azul-oscuro);
       padding: 8px 12px;
       border-radius: 6px;
       font-size: 12px;
@@ -166,12 +126,12 @@
     }
 
     .btn-sec:hover:not(:disabled) {
-      background-color: var(--sub-blue);
+      background-color: var(--azul-claro);
     }
 
-    .btn-sync {
+    .btn-gris {
       background-color: #334155;
-      color: #ffffff;
+      color: var(--blanco);
       border: none;
       padding: 9px 13px;
       border-radius: 6px;
@@ -181,18 +141,18 @@
       transition: background-color 0.15s ease;
     }
 
-    .btn-sync:hover:not(:disabled) {
+    .btn-gris:hover:not(:disabled) {
       background-color: #1e293b;
     }
 
-    .btn-sync:disabled {
+    .btn-gris:disabled {
       opacity: 0.6;
       cursor: not-allowed;
     }
 
-    /* Banner de estado / notificaciones (reemplaza alert()) */
+    /* Banner de estado (sin usar alert()) */
     .status-banner {
-      max-width: 1380px;
+      max-width: 1340px;
       margin: 0 auto 12px auto;
       padding: 9px 14px;
       border-radius: 6px;
@@ -207,9 +167,9 @@
     }
 
     .status-banner.ok {
-      background-color: var(--ok-bg);
-      border-color: var(--ok-border);
-      color: var(--ok-text);
+      background-color: var(--azul-claro);
+      border-color: var(--azul-oscuro);
+      color: var(--azul-oscuro);
     }
 
     .status-banner.err {
@@ -218,26 +178,26 @@
       color: #991b1b;
     }
 
-    /* Hoja principal del certificado */
+    /* Hoja del certificado */
     .sheet {
-      max-width: 1380px;
+      max-width: 1340px;
       margin: 0 auto;
-      background: var(--card);
-      border: 1.5px solid var(--border);
+      background: var(--blanco);
+      border: 1.5px solid var(--gris-oscuro);
       border-radius: 8px;
       padding: 14px;
       box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
     }
 
     .doc-title {
-      background-color: var(--header-blue);
-      color: #ffffff;
+      background-color: var(--azul-oscuro);
+      color: var(--blanco);
       text-align: center;
       font-weight: 700;
       font-size: 14px;
       padding: 9px 10px;
       letter-spacing: 0.4px;
-      border: 1px solid var(--border);
+      border: 1px solid var(--gris-oscuro);
       border-radius: 4px 4px 0 0;
     }
 
@@ -246,7 +206,6 @@
       overflow-x: auto;
     }
 
-    /* Cabecera de datos del contrato y período */
     .meta-table {
       width: 100%;
       border-collapse: collapse;
@@ -256,35 +215,33 @@
     }
 
     .meta-table td {
-      border: 1px solid var(--border);
+      border: 1px solid var(--gris-oscuro);
       padding: 6px 8px;
     }
 
     .meta-lbl {
-      background-color: var(--slate-accent);
+      background-color: var(--gris-cabecera);
       font-weight: 700;
       width: 11%;
       white-space: nowrap;
-      color: var(--text);
+      color: var(--gris-oscuro);
     }
 
     .meta-val {
       width: 14%;
     }
 
-    .meta-val input,
-    .meta-val select {
+    .meta-val input {
       width: 100%;
       border: 1px solid #94a3b8;
       border-radius: 4px;
-      background: var(--input-bg);
+      background: var(--gris-input);
       padding: 3px 6px;
       font-size: 11.5px;
       font-family: inherit;
-      color: var(--text);
+      color: var(--gris-oscuro);
     }
 
-    /* Tabla principal de certificación */
     .cert-table {
       width: 100%;
       border-collapse: collapse;
@@ -294,13 +251,13 @@
 
     .cert-table th,
     .cert-table td {
-      border: 1px solid var(--border);
+      border: 1px solid var(--gris-oscuro);
       padding: 5px 6px;
     }
 
     .cert-table thead th {
-      background-color: var(--sub-blue);
-      color: var(--header-blue);
+      background-color: var(--azul-claro);
+      color: var(--azul-oscuro);
       font-weight: 700;
       text-align: center;
       vertical-align: middle;
@@ -308,16 +265,16 @@
 
     .rubro-row td {
       background-color: #334155;
-      color: #ffffff;
+      color: var(--blanco);
       font-weight: 700;
       font-size: 11.5px;
     }
 
     .total-row td {
-      background-color: var(--total-bg);
+      background-color: var(--gris-cabecera);
       font-weight: 700;
-      border-top: 2px solid var(--border);
-      border-bottom: 2px double var(--border);
+      border-top: 2px solid var(--gris-oscuro);
+      border-bottom: 2px double var(--gris-oscuro);
     }
 
     .num {
@@ -334,22 +291,22 @@
       padding: 3px 5px;
       border: 1px solid #94a3b8;
       border-radius: 4px;
-      background-color: var(--input-bg);
+      background-color: var(--gris-input);
       text-align: right;
       font-size: 11px;
       font-weight: 700;
       font-family: inherit;
-      color: var(--text);
-    }
-
-    .ant-qty {
-      background-color: #eff6ff;
-      border-color: #60a5fa;
-      color: var(--header-blue);
+      color: var(--gris-oscuro);
     }
 
     .cell-input-wide {
       width: 90px;
+    }
+
+    .ant-readonly {
+      background-color: var(--gris-cabecera);
+      font-weight: 700;
+      color: var(--azul-oscuro);
     }
 
     .desc-input {
@@ -360,12 +317,12 @@
       background: transparent;
       font-size: 11px;
       font-family: inherit;
-      color: var(--text);
+      color: var(--gris-oscuro);
     }
 
     .desc-input:focus {
-      border: 1px solid #64748b;
-      background: var(--input-bg);
+      border: 1px solid var(--gris-borde);
+      background: var(--gris-input);
       outline: none;
     }
 
@@ -375,12 +332,11 @@
       padding: 3px 4px;
       border: 1px solid #94a3b8;
       border-radius: 4px;
-      background: var(--input-bg);
+      background: var(--gris-input);
       font-size: 11px;
-      color: var(--text);
+      color: var(--gris-oscuro);
     }
 
-    /* Tarjetas de resumen Neto, IVA y Total c/ IVA */
     .summary-strip {
       display: flex;
       justify-content: flex-end;
@@ -390,9 +346,9 @@
     }
 
     .summary-card {
-      border: 1px solid var(--border);
+      border: 1px solid var(--gris-oscuro);
       border-radius: 6px;
-      background: #f8fafc;
+      background: var(--gris-input);
       padding: 7px 12px;
       font-size: 11.5px;
       min-width: 215px;
@@ -403,12 +359,11 @@
     }
 
     .summary-card.highlight {
-      background: var(--sub-blue);
-      color: var(--header-blue);
+      background: var(--azul-claro);
+      color: var(--azul-oscuro);
       font-weight: 700;
     }
 
-    /* Observaciones y recuadros de firmas */
     .footer-grid {
       display: grid;
       grid-template-columns: 1.4fr 1fr 1fr;
@@ -423,7 +378,7 @@
     }
 
     .box {
-      border: 1px solid var(--border);
+      border: 1px solid var(--gris-oscuro);
       border-radius: 6px;
       display: flex;
       flex-direction: column;
@@ -435,41 +390,40 @@
       font-weight: 700;
       font-size: 11.5px;
       padding: 6px 8px;
-      border-bottom: 1px solid var(--border);
-      background: var(--slate-accent);
-      color: var(--text);
+      border-bottom: 1px solid var(--gris-oscuro);
+      background: var(--gris-cabecera);
+      color: var(--gris-oscuro);
     }
 
     .box textarea {
       flex: 1;
       width: 100%;
       border: none;
-      background: var(--input-bg);
+      background: var(--gris-input);
       padding: 7px 8px;
       font-family: inherit;
       font-size: 11px;
       line-height: 1.4;
-      color: var(--text);
+      color: var(--gris-oscuro);
       resize: vertical;
     }
 
     .sig-space {
       flex: 1;
-      background: #ffffff;
+      background: var(--blanco);
     }
 
     .sig-foot {
-      border-top: 1px dashed var(--border);
+      border-top: 1px dashed var(--gris-oscuro);
       padding: 5px 8px;
       font-size: 10.5px;
-      color: var(--muted);
-      background: #ffffff;
+      color: var(--gris-texto);
+      background: var(--blanco);
     }
 
-    /* Reglas para impresión / exportación a PDF */
     @media print {
       body {
-        background: #ffffff;
+        background: var(--blanco);
         padding: 0;
       }
       .toolbar,
@@ -493,6 +447,9 @@
         background: transparent !important;
         padding: 0 !important;
       }
+      .ant-readonly {
+        background: transparent !important;
+      }
       .cell-input,
       .cell-input-wide,
       .um-input {
@@ -503,19 +460,10 @@
 </head>
 <body>
 
-  <!-- Barra de controles interactivos -->
+  <!-- Barra superior de controles -->
   <div class="toolbar">
     <div class="toolbar-left">
       <span><strong>Certificación Minera Exar</strong> — Corte 21 al 20:</span>
-      <div class="rev-box">
-        <label for="revTop">Revisión:</label>
-        <select id="revTop" onchange="syncRevision('top')">
-          <option value="Rev. 0">Rev. 0</option>
-          <option value="Rev. 1">Rev. 1</option>
-          <option value="Rev. 2">Rev. 2</option>
-          <option value="Rev. 3">Rev. 3</option>
-        </select>
-      </div>
       <div class="upd-box">
         <label for="updPct">% Actualización Precios:</label>
         <input type="number" id="updPct" value="0" step="0.01" oninput="recalc()" />
@@ -524,19 +472,19 @@
     </div>
     <div class="toolbar-actions no-print">
       <button type="button" class="btn-sec" onclick="addPartida()">+ Agregar Partida</button>
-      <button type="button" class="btn-sec" id="btnFetchAnt" onclick="cargarAnteriorDesdeSheet(true)">Traer Anterior de Sheet</button>
-      <button type="button" class="btn-sync" id="btnSend" onclick="enviarASheet(false)">Enviar a Sheet</button>
+      <button type="button" class="btn-gris" id="btnFetchAnt" onclick="cargarAnteriorDesdeSheet(true)">Traer Anterior de Sheet</button>
+      <button type="button" class="btn-sec" id="btnSend" onclick="enviarASheet(false)">Enviar a Sheet</button>
       <button type="button" class="btn" id="btnClose" onclick="enviarASheet(true)">Cerrar Mes y Guardar Histórico</button>
       <button type="button" class="btn-sec" onclick="window.print()">Imprimir / PDF</button>
     </div>
   </div>
 
-  <!-- Banner de estado para retroalimentación al usuario -->
+  <!-- Banner de estado -->
   <div id="statusBanner" class="status-banner" role="status" aria-live="polite"></div>
 
-  <!-- Documento de certificación -->
+  <!-- Documento principal -->
   <div class="sheet">
-    <div class="doc-title" id="docTitle">CERTIFICADO DE OBRA / SERVICIO — PROYECTO MINERA EXAR (Rev. 0)</div>
+    <div class="doc-title">CERTIFICADO DE OBRA / SERVICIO — PROYECTO MINERA EXAR</div>
 
     <div class="table-wrap">
       <table class="meta-table">
@@ -559,21 +507,6 @@
           <td class="meta-val"><input type="date" id="fechaDesde" value="2026-11-21" /></td>
           <td class="meta-lbl">Período Hasta:</td>
           <td class="meta-val"><input type="date" id="fechaHasta" value="2026-12-20" /></td>
-        </tr>
-        <tr>
-          <td class="meta-lbl">Revisión:</td>
-          <td class="meta-val">
-            <select id="revMeta" onchange="syncRevision('meta')">
-              <option value="Rev. 0">Rev. 0</option>
-              <option value="Rev. 1">Rev. 1</option>
-              <option value="Rev. 2">Rev. 2</option>
-              <option value="Rev. 3">Rev. 3</option>
-            </select>
-          </td>
-          <td class="meta-lbl">Motivo / Nota Rev.:</td>
-          <td colspan="5">
-            <input type="text" id="revNota" class="rev-note-input" placeholder="Ej.: Emisión original / Reajuste trimestral FADEEAC / Corrección de cantidades" value="Emisión inicial del certificado (corte 21 al 20)" />
-          </td>
         </tr>
       </table>
     </div>
@@ -608,54 +541,54 @@
           </tr>
         </thead>
         <tbody id="certBody">
-          <!-- Rubro principal -->
+          <!-- Rubro 1 -->
           <tr class="rubro-row">
             <td class="ctr">1</td>
             <td colspan="15">Servicio de Baños Químicos — Minera Exar</td>
             <td class="no-print"></td>
           </tr>
 
-          <!-- Partida base 1.01: Alquiler de Baño Químico -->
-        <tr class="partida-row">
-          <td class="ctr"><strong>1.01</strong></td>
-          <td><input type="text" class="desc-input" value="Alquiler de Baño Químico" /></td>
-          <td class="ctr"><input type="text" class="um-input" value="mes" /></td>
-          <td class="num"><input type="number" class="cell-input oc-qty" value="48" min="0" step="0.01" oninput="recalc()" /></td>
-          <td class="num"><input type="number" class="cell-input cell-input-wide unit-price" value="55000" min="0" step="0.01" oninput="recalc()" /></td>
-          <td class="num oc-tot">$ 0,00</td>
-          <td class="num inc-pct">0,00%</td>
-          <td class="num"><input type="number" class="cell-input ant-qty" title="Tomado desde Google Sheets (Anterior / Histórico)" value="0" min="0" step="0.01" oninput="recalc()" /></td>
-          <td class="num ant-pct">0,00%</td>
-          <td class="num ant-amt">$ 0,00</td>
-          <td class="num"><input type="number" class="cell-input act-qty" value="4" min="0" step="0.01" oninput="recalc()" /></td>
-          <td class="num act-pct">0,00%</td>
-          <td class="num act-amt">$ 0,00</td>
-          <td class="num acum-qty">0,00</td>
-          <td class="num acum-pct">0,00%</td>
-          <td class="num acum-amt">$ 0,00</td>
-          <td class="ctr no-print"></td>
-        </tr>
+          <!-- Partida 1.01 -->
+          <tr class="partida-row">
+            <td class="ctr"><strong>1.01</strong></td>
+            <td><input type="text" class="desc-input" value="Alquiler de Baño Químico" /></td>
+            <td class="ctr"><input type="text" class="um-input" value="mes" /></td>
+            <td class="num"><input type="number" class="cell-input oc-qty" value="48" min="0" step="0.01" oninput="recalc()" /></td>
+            <td class="num"><input type="number" class="cell-input cell-input-wide unit-price" value="55000" min="0" step="0.01" oninput="recalc()" /></td>
+            <td class="num oc-tot">$ 0,00</td>
+            <td class="num inc-pct">0,00%</td>
+            <td class="num ant-readonly ant-qty-cell" data-ant="0">0,00</td>
+            <td class="num ant-pct">0,00%</td>
+            <td class="num ant-amt">$ 0,00</td>
+            <td class="num"><input type="number" class="cell-input act-qty" value="4" min="0" step="0.01" oninput="recalc()" /></td>
+            <td class="num act-pct">0,00%</td>
+            <td class="num act-amt">$ 0,00</td>
+            <td class="num acum-qty">0,00</td>
+            <td class="num acum-pct">0,00%</td>
+            <td class="num acum-amt">$ 0,00</td>
+            <td class="ctr no-print"></td>
+          </tr>
 
-        <!-- Partida base 1.02: Limpieza y Desagote de Baño Químico -->
-        <tr class="partida-row">
-          <td class="ctr"><strong>1.02</strong></td>
-          <td><input type="text" class="desc-input" value="Limpieza y Desagote de Baño Químico" /></td>
-          <td class="ctr"><input type="text" class="um-input" value="serv" /></td>
-          <td class="num"><input type="number" class="cell-input oc-qty" value="48" min="0" step="0.01" oninput="recalc()" /></td>
-          <td class="num"><input type="number" class="cell-input cell-input-wide unit-price" value="35000" min="0" step="0.01" oninput="recalc()" /></td>
-          <td class="num oc-tot">$ 0,00</td>
-          <td class="num inc-pct">0,00%</td>
-          <td class="num"><input type="number" class="cell-input ant-qty" title="Tomado desde Google Sheets (Anterior / Histórico)" value="0" min="0" step="0.01" oninput="recalc()" /></td>
-          <td class="num ant-pct">0,00%</td>
-          <td class="num ant-amt">$ 0,00</td>
-          <td class="num"><input type="number" class="cell-input act-qty" value="4" min="0" step="0.01" oninput="recalc()" /></td>
-          <td class="num act-pct">0,00%</td>
-          <td class="num act-amt">$ 0,00</td>
-          <td class="num acum-qty">0,00</td>
-          <td class="num acum-pct">0,00%</td>
-          <td class="num acum-amt">$ 0,00</td>
-          <td class="ctr no-print"></td>
-        </tr>
+          <!-- Partida 1.02 -->
+          <tr class="partida-row">
+            <td class="ctr"><strong>1.02</strong></td>
+            <td><input type="text" class="desc-input" value="Limpieza y Desagote de Baño Químico" /></td>
+            <td class="ctr"><input type="text" class="um-input" value="serv" /></td>
+            <td class="num"><input type="number" class="cell-input oc-qty" value="48" min="0" step="0.01" oninput="recalc()" /></td>
+            <td class="num"><input type="number" class="cell-input cell-input-wide unit-price" value="35000" min="0" step="0.01" oninput="recalc()" /></td>
+            <td class="num oc-tot">$ 0,00</td>
+            <td class="num inc-pct">0,00%</td>
+            <td class="num ant-readonly ant-qty-cell" data-ant="0">0,00</td>
+            <td class="num ant-pct">0,00%</td>
+            <td class="num ant-amt">$ 0,00</td>
+            <td class="num"><input type="number" class="cell-input act-qty" value="4" min="0" step="0.01" oninput="recalc()" /></td>
+            <td class="num act-pct">0,00%</td>
+            <td class="num act-amt">$ 0,00</td>
+            <td class="num acum-qty">0,00</td>
+            <td class="num acum-pct">0,00%</td>
+            <td class="num acum-amt">$ 0,00</td>
+            <td class="ctr no-print"></td>
+          </tr>
         </tbody>
         <tfoot>
           <tr class="total-row">
@@ -681,7 +614,7 @@
       </table>
     </div>
 
-    <!-- Resumen del Período Actual (Neto, IVA 21% y Total c/ IVA) -->
+    <!-- Resumen financiero con IVA 21% -->
     <div class="summary-strip">
       <div class="summary-card">
         <span>Período Actual (Neto):</span>
@@ -711,7 +644,7 @@ Contacto: pamelamamani92@gmail.com</textarea>
         <div class="sig-foot">Aclaración y Fecha</div>
       </div>
       <div class="box">
-        <div class="box-hdr">Firma Supervisor / Lider Exar</div>
+        <div class="box-hdr">Firma Supervisor</div>
         <div class="sig-space"></div>
         <div class="sig-foot">Aclaración y Fecha</div>
       </div>
@@ -740,7 +673,7 @@ Contacto: pamelamamani92@gmail.com</textarea>
       maximumFractionDigits: 2
     });
 
-    // Muestra mensajes de estado en pantalla sin usar alert()
+    // Muestra un aviso en pantalla en lugar de alert()
     function showBanner(msg, isError = false) {
       const el = document.getElementById("statusBanner");
       if (!el) return;
@@ -748,28 +681,23 @@ Contacto: pamelamamani92@gmail.com</textarea>
       el.className = "status-banner show " + (isError ? "err" : "ok");
     }
 
-    // Sincroniza el selector de Revisión entre la barra superior, la cabecera y el título del documento
-    function syncRevision(source = "top") {
-      try {
-        const revTop = document.getElementById("revTop");
-        const revMeta = document.getElementById("revMeta");
-        const docTitle = document.getElementById("docTitle");
+    // Lee el valor numérico de Anterior almacenado en cada fila
+    function getAntQty(tr) {
+      const cell = tr ? tr.querySelector(".ant-qty-cell") : null;
+      return cell ? (parseFloat(cell.dataset.ant) || 0) : 0;
+    }
 
-        const selectedRev = source === "meta"
-          ? (revMeta ? revMeta.value : "Rev. 0")
-          : (revTop ? revTop.value : "Rev. 0");
-
-        if (revTop) revTop.value = selectedRev;
-        if (revMeta) revMeta.value = selectedRev;
-        if (docTitle) {
-          docTitle.textContent = `CERTIFICADO DE OBRA / SERVICIO — PROYECTO MINERA EXAR (${selectedRev})`;
-        }
-      } catch (err) {
-        console.error("Error al sincronizar la revisión:", err);
+    // Actualiza el valor de Anterior en la celda y su texto formateado
+    function setAntQty(tr, val) {
+      const num = parseFloat(val) || 0;
+      const cell = tr ? tr.querySelector(".ant-qty-cell") : null;
+      if (cell) {
+        cell.dataset.ant = String(num);
+        cell.textContent = fmtNum.format(num);
       }
     }
 
-    // Recalcula todas las partidas, incidencias, avances %, acumulados y totales en vivo
+    // Recalcula todas las filas, incidencias, avances %, acumulados, totales e IVA (21%)
     function recalc() {
       try {
         const updInput = document.getElementById("updPct");
@@ -787,7 +715,7 @@ Contacto: pamelamamani92@gmail.com</textarea>
           const basePrice = parseFloat(tr.querySelector(".unit-price").value) || 0;
           const effPrice = basePrice * factor;
 
-          const antQty = parseFloat(tr.querySelector(".ant-qty").value) || 0;
+          const antQty = getAntQty(tr);
           const actQty = parseFloat(tr.querySelector(".act-qty").value) || 0;
           const acumQty = antQty + actQty;
 
@@ -823,6 +751,7 @@ Contacto: pamelamamani92@gmail.com</textarea>
           d.tr.querySelector(".oc-tot").textContent = fmtMoney.format(d.ocTot);
           d.tr.querySelector(".inc-pct").textContent = fmtPct.format(inc) + "%";
 
+          d.tr.querySelector(".ant-qty-cell").textContent = fmtNum.format(d.antQty);
           d.tr.querySelector(".ant-pct").textContent = fmtPct.format(antPct) + "%";
           d.tr.querySelector(".ant-amt").textContent = fmtMoney.format(d.antAmt);
 
@@ -858,7 +787,7 @@ Contacto: pamelamamani92@gmail.com</textarea>
       }
     }
 
-    // Agrega una nueva partida al cuerpo de certificación
+    // Agrega una partida adicional a la tabla
     function addPartida() {
       try {
         const tbody = document.getElementById("certBody");
@@ -877,7 +806,7 @@ Contacto: pamelamamani92@gmail.com</textarea>
           <td class="num"><input type="number" class="cell-input cell-input-wide unit-price" value="0" min="0" step="0.01" oninput="recalc()" /></td>
           <td class="num oc-tot">$ 0,00</td>
           <td class="num inc-pct">0,00%</td>
-          <td class="num"><input type="number" class="cell-input ant-qty" title="Tomado desde Google Sheets (Anterior / Histórico)" value="0" min="0" step="0.01" oninput="recalc()" /></td>
+          <td class="num ant-readonly ant-qty-cell" data-ant="0">0,00</td>
           <td class="num ant-pct">0,00%</td>
           <td class="num ant-amt">$ 0,00</td>
           <td class="num"><input type="number" class="cell-input act-qty" value="1" min="0" step="0.01" oninput="recalc()" /></td>
@@ -897,25 +826,22 @@ Contacto: pamelamamani92@gmail.com</textarea>
         showBanner("No se pudo agregar la partida: " + err.message, true);
       }
     }
-
-    // Elimina una partida dinámica y actualiza los cálculos
-    function removePartida(btn) {
-      const row = btn ? btn.closest("tr.partida-row") : null;
-      if (row) {
-        row.remove();
-        recalc();
-      }
-    }
-
-    // Lee los valores de Anterior desde Google Sheets vía doGet (con fallback JSONP para evitar CORS)
-    function fetchSheetDataViaJsonp(timeoutMs = 8000) {
+    // Consulta la Web App de Google Sheets vía JSONP con control de errores para el entorno de vista previa
+    function fetchSheetDataViaJsonp(timeoutMs = 6000) {
       return new Promise((resolve, reject) => {
-        const cbName = "cbExarSheet_" + Date.now() + "_" + Math.floor(Math.random() * 10000);
+        if (!WEB_APP_URL || WEB_APP_URL.indexOf("https://script.google.com/macros/s/") !== 0) {
+          reject(new Error("La URL de Google Apps Script no está configurada."));
+          return;
+        }
+
+        const cbName = "cbMineraExar_" + Date.now() + "_" + Math.floor(Math.random() * 10000);
         const script = document.createElement("script");
-        let settled = false;
+        let finished = false;
 
         const cleanup = () => {
-          if (script.parentNode) script.parentNode.removeChild(script);
+          if (script.parentNode) {
+            script.parentNode.removeChild(script);
+          }
           try {
             delete window[cbName];
           } catch (_) {
@@ -924,16 +850,16 @@ Contacto: pamelamamani92@gmail.com</textarea>
         };
 
         const timer = setTimeout(() => {
-          if (!settled) {
-            settled = true;
+          if (!finished) {
+            finished = true;
             cleanup();
             reject(new Error("Tiempo de espera agotado al consultar Google Sheets."));
           }
         }, timeoutMs);
 
         window[cbName] = (payload) => {
-          if (!settled) {
-            settled = true;
+          if (!finished) {
+            finished = true;
             clearTimeout(timer);
             cleanup();
             resolve(payload);
@@ -941,13 +867,15 @@ Contacto: pamelamamani92@gmail.com</textarea>
         };
 
         const sep = WEB_APP_URL.indexOf("?") === -1 ? "?" : "&";
-        script.src = `${WEB_APP_URL}${sep}action=anterior&callback=${cbName}`;
+        script.src = `${WEB_APP_URL}${sep}action=anterior&callback=${encodeURIComponent(cbName)}&_=${Date.now()}`;
+        script.async = true;
+
         script.onerror = () => {
-          if (!settled) {
-            settled = true;
+          if (!finished) {
+            finished = true;
             clearTimeout(timer);
             cleanup();
-            reject(new Error("No se pudo cargar el script desde Google Sheets."));
+            reject(new Error("No se pudo conectar con Google Sheets (verificá que la Web App esté publicada como 'Cualquier persona' y que doGet soporte el parámetro 'callback')."));
           }
         };
 
@@ -955,7 +883,7 @@ Contacto: pamelamamani92@gmail.com</textarea>
       });
     }
 
-    // Aplica los datos de Anterior (y metadatos opcionales) traídos desde Google Sheets
+    // Carga los valores de Anterior y datos de período desde Google Sheets
     async function cargarAnteriorDesdeSheet(notifyUser = true) {
       const btnFetch = document.getElementById("btnFetchAnt");
       if (btnFetch) btnFetch.disabled = true;
@@ -963,30 +891,34 @@ Contacto: pamelamamani92@gmail.com</textarea>
       try {
         const res = await fetchSheetDataViaJsonp();
         if (!res || res.status !== "ok") {
-          throw new Error((res && res.message) || "Respuesta inválida desde Google Sheets.");
+          throw new Error((res && res.message) || "Respuesta no válida desde Google Sheets.");
         }
 
-        const antList = Array.isArray(res.anterior) ? res.anterior : [];
+        const sourceList = Array.isArray(res.anterior)
+          ? res.anterior
+          : (Array.isArray(res.partidas) ? res.partidas : []);
+
         const rows = Array.from(document.querySelectorAll("#certBody tr.partida-row"));
-
         rows.forEach((tr, idx) => {
-          const itemCode = (tr.querySelector("td strong") ? tr.querySelector("td strong").textContent.trim() : "");
-          const matchByCode = antList.find((item) => String(item.item || "").trim() === itemCode);
-          const matched = matchByCode || antList[idx];
+          const itemCode = tr.querySelector("td strong")
+            ? tr.querySelector("td strong").textContent.trim()
+            : "";
+          const byItem = sourceList.find((item) => String(item.item || "").trim() === itemCode);
+          const match = byItem || sourceList[idx];
 
-          if (matched && matched.antQty !== undefined && matched.antQty !== null) {
-            const parsedAnt = parseFloat(matched.antQty);
+          if (match && match.antQty !== undefined && match.antQty !== null) {
+            const parsedAnt = parseFloat(match.antQty);
             if (!isNaN(parsedAnt)) {
-              tr.querySelector(".ant-qty").value = parsedAnt;
+              setAntQty(tr, parsedAnt);
             }
           }
         });
 
-        if (res.certNro) {
-          document.getElementById("certNro").value = String(res.certNro);
-        }
         if (res.ocNro) {
           document.getElementById("ocNro").value = String(res.ocNro);
+        }
+        if (res.certNro) {
+          document.getElementById("certNro").value = String(res.certNro);
         }
         if (res.fechaDesde) {
           document.getElementById("fechaDesde").value = String(res.fechaDesde);
@@ -994,26 +926,55 @@ Contacto: pamelamamani92@gmail.com</textarea>
         if (res.fechaHasta) {
           document.getElementById("fechaHasta").value = String(res.fechaHasta);
         }
-        if (res.revision) {
-          const validRevs = ["Rev. 0", "Rev. 1", "Rev. 2", "Rev. 3"];
-          if (validRevs.includes(String(res.revision))) {
-            document.getElementById("revTop").value = String(res.revision);
-            syncRevision("top");
-          }
-        }
-        if (res.revNota) {
-          document.getElementById("revNota").value = String(res.revNota);
-        }
 
         recalc();
-        showBanner("Se trasladó el acumulado a Anterior, se avanzó el corte al 21–20 siguiente y se limpió el Período Actual.");
+        if (notifyUser) {
+          showBanner("Datos de Anterior sincronizados desde Google Sheets.");
+        }
       } catch (err) {
-        console.error("Error al pasar acumulado a anterior:", err);
-        showBanner("Error al avanzar el período: " + err.message, true);
+        if (notifyUser) {
+          showBanner("No se pudo leer Anterior desde el Sheet: " + err.message, true);
+        } else {
+          showBanner("Modo local activo: no se pudo sincronizar con Google Sheets automáticamente.", false);
+        }
+      } finally {
+        if (btnFetch) btnFetch.disabled = false;
       }
     }
 
-    // Envía los datos del certificado por POST a la Web App de Google Apps Script
+    // Avanza el certificado y el ciclo del 21 al 20 tras cerrar el mes
+    function avanzarPeriodoLocal() {
+      const rows = document.querySelectorAll("#certBody tr.partida-row");
+      rows.forEach((tr) => {
+        const ant = getAntQty(tr);
+        const act = parseFloat(tr.querySelector(".act-qty").value) || 0;
+        setAntQty(tr, ant + act);
+        tr.querySelector(".act-qty").value = "0.00";
+      });
+
+      const certInput = document.getElementById("certNro");
+      const match = certInput.value.trim().match(/(\d+)$/);
+      if (match) {
+        const nextNum = parseInt(match[1], 10) + 1;
+        const prefix = certInput.value.trim().slice(0, -match[1].length);
+        certInput.value = prefix + String(nextNum).padStart(match[1].length, "0");
+      }
+
+      const dInput = document.getElementById("fechaDesde");
+      const hInput = document.getElementById("fechaHasta");
+      if (dInput.value && hInput.value) {
+        const dParts = dInput.value.split("-").map(Number);
+        const hParts = hInput.value.split("-").map(Number);
+        const nextD = new Date(dParts[0], dParts[1], 21);
+        const nextH = new Date(hParts[0], hParts[1], 20);
+        dInput.value = nextD.toISOString().slice(0, 10);
+        hInput.value = nextH.toISOString().slice(0, 10);
+      }
+
+      recalc();
+    }
+
+    // Envía los datos del certificado a la Web App de Google Apps Script por POST
     async function enviarASheet(guardarHistorico) {
       const btnSend = document.getElementById("btnSend");
       const btnClose = document.getElementById("btnClose");
@@ -1029,8 +990,6 @@ Contacto: pamelamamani92@gmail.com</textarea>
         certNro: document.getElementById("certNro").value,
         fechaDesde: document.getElementById("fechaDesde").value,
         fechaHasta: document.getElementById("fechaHasta").value,
-        revision: document.getElementById("revMeta").value,
-        revNota: document.getElementById("revNota").value,
         updPct: parseFloat(document.getElementById("updPct").value) || 0,
         observaciones: document.getElementById("obs").value,
         guardarHistorico: Boolean(guardarHistorico),
@@ -1040,7 +999,7 @@ Contacto: pamelamamani92@gmail.com</textarea>
           um: tr.querySelector(".um-input").value,
           ocQty: parseFloat(tr.querySelector(".oc-qty").value) || 0,
           unitPrice: parseFloat(tr.querySelector(".unit-price").value) || 0,
-          antQty: parseFloat(tr.querySelector(".ant-qty").value) || 0,
+          antQty: getAntQty(tr),
           actQty: parseFloat(tr.querySelector(".act-qty").value) || 0
         }))
       };
@@ -1054,7 +1013,7 @@ Contacto: pamelamamani92@gmail.com</textarea>
         });
 
         if (guardarHistorico) {
-          pasarAcumuladoAAnterior();
+          avanzarPeriodoLocal();
           showBanner("Enviado a Google Sheets: certificado guardado en Histórico y período avanzado.");
         } else {
           showBanner("Datos enviados a Certificado_Exar en Google Sheets.");
@@ -1068,13 +1027,11 @@ Contacto: pamelamamani92@gmail.com</textarea>
       }
     }
 
-    // Cálculo inicial y sincronización automática de Anterior desde Google Sheets
+    // Cálculo inicial y sincronización de Anterior desde Google Sheets
     window.addEventListener("DOMContentLoaded", () => {
-      syncRevision("top");
       recalc();
       cargarAnteriorDesdeSheet(false);
     });
-    syncRevision("top");
     recalc();
   </script>
 </body>
