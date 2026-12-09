@@ -489,10 +489,6 @@
     <div class="table-wrap">
       <table class="meta-table">
         <tr>
-          <td class="meta-lbl">Prestador:</td>
-          <td class="meta-val"><strong>Mamani Pamela Elizabeth</strong></td>
-          <td class="meta-lbl">CUIT:</td>
-          <td class="meta-val">27-34970349-7</td>
           <td class="meta-lbl">Orden de Compra N°:</td>
           <td class="meta-val"><input type="text" id="ocNro" value="OC-2026-001" /></td>
           <td class="meta-lbl">Certificado N°:</td>
@@ -644,7 +640,7 @@ Contacto: pamelamamani92@gmail.com</textarea>
         <div class="sig-foot">Aclaración y Fecha</div>
       </div>
       <div class="box">
-        <div class="box-hdr">Firma Supervisor</div>
+        <div class="box-hdr">Firma Supervisor / Lider Exar</div>
         <div class="sig-space"></div>
         <div class="sig-foot">Aclaración y Fecha</div>
       </div>
@@ -815,72 +811,72 @@ Contacto: pamelamamani92@gmail.com</textarea>
           <td class="num acum-qty">0,00</td>
           <td class="num acum-pct">0,00%</td>
           <td class="num acum-amt">$ 0,00</td>
-          <td class="ctr no-print">
-            <button type="button" class="btn-sec" style="padding:2px 6px;font-size:10px;" title="Eliminar partida" onclick="removePartida(this)">✕</button>
-          </td>
-        `;
-        tbody.appendChild(tr);
-        recalc();
-      } catch (err) {
-        console.error("Error al agregar partida:", err);
-        showBanner("No se pudo agregar la partida: " + err.message, true);
+    // Consulta la Web App de Google Sheets vía JSONP (con respaldo fetch JSON)
+    async function fetchSheetDataViaJsonp(timeoutMs = 7000) {
+      if (!WEB_APP_URL || WEB_APP_URL.indexOf("https://script.google.com/macros/s/") !== 0) {
+        throw new Error("La URL de Google Apps Script no está configurada.");
       }
-    }
-    // Consulta la Web App de Google Sheets vía JSONP con control de errores para el entorno de vista previa
-    function fetchSheetDataViaJsonp(timeoutMs = 6000) {
-      return new Promise((resolve, reject) => {
-        if (!WEB_APP_URL || WEB_APP_URL.indexOf("https://script.google.com/macros/s/") !== 0) {
-          reject(new Error("La URL de Google Apps Script no está configurada."));
-          return;
+
+      const sep = WEB_APP_URL.indexOf("?") === -1 ? "?" : "&";
+      const baseUrl = `${WEB_APP_URL}${sep}action=anterior&_=${Date.now()}`;
+
+      // Intento 1: JSONP mediante etiqueta <script>
+      try {
+        return await new Promise((resolve, reject) => {
+          const cbName = "cbMineraExar_" + Date.now() + "_" + Math.floor(Math.random() * 10000);
+          const script = document.createElement("script");
+          let finished = false;
+
+          const cleanup = () => {
+            if (script.parentNode) {
+              script.parentNode.removeChild(script);
+            }
+            try {
+              delete window[cbName];
+            } catch (_) {
+              window[cbName] = undefined;
+            }
+          };
+
+          const timer = setTimeout(() => {
+            if (!finished) {
+              finished = true;
+              cleanup();
+              reject(new Error("Tiempo de espera agotado en JSONP."));
+            }
+          }, timeoutMs);
+
+          window[cbName] = (payload) => {
+            if (!finished) {
+              finished = true;
+              clearTimeout(timer);
+              cleanup();
+              resolve(payload);
+            }
+          };
+
+          script.src = `${baseUrl}&callback=${encodeURIComponent(cbName)}`;
+          script.async = true;
+
+          script.onerror = () => {
+            if (!finished) {
+              finished = true;
+              clearTimeout(timer);
+              cleanup();
+              reject(new Error("Error al cargar el script JSONP."));
+            }
+          };
+
+          document.body.appendChild(script);
+        });
+      } catch (_jsonpErr) {
+        // Intento 2: fetch directo (útil si el entorno permite CORS en GET)
+        const resp = await fetch(baseUrl, { method: "GET", cache: "no-store" });
+        if (!resp.ok) {
+          throw new Error(`HTTP ${resp.status} al consultar Google Sheets.`);
         }
-
-        const cbName = "cbMineraExar_" + Date.now() + "_" + Math.floor(Math.random() * 10000);
-        const script = document.createElement("script");
-        let finished = false;
-
-        const cleanup = () => {
-          if (script.parentNode) {
-            script.parentNode.removeChild(script);
-          }
-          try {
-            delete window[cbName];
-          } catch (_) {
-            window[cbName] = undefined;
-          }
-        };
-
-        const timer = setTimeout(() => {
-          if (!finished) {
-            finished = true;
-            cleanup();
-            reject(new Error("Tiempo de espera agotado al consultar Google Sheets."));
-          }
-        }, timeoutMs);
-
-        window[cbName] = (payload) => {
-          if (!finished) {
-            finished = true;
-            clearTimeout(timer);
-            cleanup();
-            resolve(payload);
-          }
-        };
-
-        const sep = WEB_APP_URL.indexOf("?") === -1 ? "?" : "&";
-        script.src = `${WEB_APP_URL}${sep}action=anterior&callback=${encodeURIComponent(cbName)}&_=${Date.now()}`;
-        script.async = true;
-
-        script.onerror = () => {
-          if (!finished) {
-            finished = true;
-            clearTimeout(timer);
-            cleanup();
-            reject(new Error("No se pudo conectar con Google Sheets (verificá que la Web App esté publicada como 'Cualquier persona' y que doGet soporte el parámetro 'callback')."));
-          }
-        };
-
-        document.body.appendChild(script);
-      });
+        return await resp.json();
+      }
     }
 
     // Carga los valores de Anterior y datos de período desde Google Sheets
@@ -926,16 +922,28 @@ Contacto: pamelamamani92@gmail.com</textarea>
         if (res.fechaHasta) {
           document.getElementById("fechaHasta").value = String(res.fechaHasta);
         }
+        if (res.updPct !== undefined && res.updPct !== null && !isNaN(parseFloat(res.updPct))) {
+          document.getElementById("updPct").value = String(parseFloat(res.updPct));
+        }
 
         recalc();
         if (notifyUser) {
           showBanner("Datos de Anterior sincronizados desde Google Sheets.");
         }
       } catch (err) {
+        const motivo = err && err.message ? err.message : "Error desconocido";
         if (notifyUser) {
-          showBanner("No se pudo leer Anterior desde el Sheet: " + err.message, true);
+          showBanner(
+            "No se pudo leer Anterior desde el Sheet (" + WEB_APP_URL + "): " + motivo +
+            " — Verificá 'Nueva versión' en Apps Script y el acceso ('Cualquier persona' o dominio).",
+            true
+          );
         } else {
-          showBanner("Modo local activo: no se pudo sincronizar con Google Sheets automáticamente.", false);
+          showBanner(
+            "Modo local activo: no se pudo sincronizar automáticamente con " + WEB_APP_URL +
+            " (" + motivo + "). Podés seguir operando y usar 'Traer Anterior de Sheet' luego de verificar la publicación.",
+            false
+          );
         }
       } finally {
         if (btnFetch) btnFetch.disabled = false;
