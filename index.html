@@ -811,6 +811,16 @@ Contacto: pamelamamani92@gmail.com</textarea>
           <td class="num acum-qty">0,00</td>
           <td class="num acum-pct">0,00%</td>
           <td class="num acum-amt">$ 0,00</td>
+          <td class="ctr no-print"><button type="button" class="btn-sec" style="padding:2px 6px;font-size:10px;" onclick="this.closest('tr').remove();recalc();">✕</button></td>
+        `;
+        tbody.appendChild(tr);
+        recalc();
+      } catch (err) {
+        console.error("Error al agregar partida:", err);
+        showBanner("Error al agregar partida: " + err.message, true);
+      }
+    }
+
     // Consulta la Web App de Google Sheets vía JSONP (con respaldo fetch JSON)
     async function fetchSheetDataViaJsonp(timeoutMs = 7000) {
       if (!WEB_APP_URL || WEB_APP_URL.indexOf("https://script.google.com/macros/s/") !== 0) {
